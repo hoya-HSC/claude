@@ -2,10 +2,8 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 
-if exist "%USERPROFILE%\miniconda3\Scripts\activate.bat" (
-    call "%USERPROFILE%\miniconda3\Scripts\activate.bat"
-    call conda activate photomanager 2>nul
-)
+call "%~dp0_find_python.bat"
+if not "%PYOK%"=="1" goto fail
 
 echo 필요한 도구를 설치합니다...
 python -m pip install -r requirements.txt pyinstaller
